@@ -28,13 +28,13 @@ fun ActionButton(
     text: String,
     icon: ImageVector,
     onClick: () -> Unit,
-    isDisabled: Boolean = false
+    enabled: Boolean = true
 ) {
     val colors = MaterialTheme.colorScheme
 
     Button(
         onClick = onClick,
-        enabled = !isDisabled,
+        enabled = enabled,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(4.dp),
         colors = ButtonDefaults.buttonColors(
@@ -75,13 +75,13 @@ fun ActionButtonPreview() {
                 text = "Send",
                 icon = Icons.AutoMirrored.Filled.Send,
                 onClick = {},
-                isDisabled = false
+                enabled = false
             )
             ActionButton(
                 text = "Send",
                 icon = Icons.AutoMirrored.Filled.Send,
                 onClick = {},
-                isDisabled = true
+                enabled = true
             )
         }
     }
